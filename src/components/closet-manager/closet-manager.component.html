@@ -1,0 +1,54 @@
+<div class="h-full flex flex-col p-4">
+  <h2 class="text-3xl sm:text-4xl font-bold text-purple-600 mb-6 text-center">My Closet</h2>
+  
+  <div class="flex justify-center items-center gap-4 sm:gap-6 mb-6">
+    <!-- Tops Button -->
+    <div class="flex flex-col items-center gap-2">
+      <button 
+        (click)="setTab('top')"
+        class="w-20 h-20 sm:w-24 sm:h-24 p-3 bg-pink-100 rounded-full overflow-hidden shadow-lg transition-all duration-300 transform hover:scale-105"
+        [class]="activeTab() === 'top' ? 'ring-4 ring-pink-500' : 'ring-2 ring-transparent'">
+        <img src="data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M 10,25 L 25,10 L 40,25 L 40,15 L 60,15 L 60,25 L 75,10 L 90,25 L 90,85 L 10,85 Z' fill='%23f9a8d4' stroke='%23f472b6' stroke-width='3' /></svg>" alt="Tops" class="w-full h-full object-contain">
+      </button>
+      <span class="font-semibold" [class.text-pink-500]="activeTab() === 'top'">Tops</span>
+    </div>
+    
+    <!-- Bottoms Button -->
+    <div class="flex flex-col items-center gap-2">
+      <button 
+        (click)="setTab('bottom')"
+        class="w-20 h-20 sm:w-24 sm:h-24 p-3 bg-blue-100 rounded-full overflow-hidden shadow-lg transition-all duration-300 transform hover:scale-105"
+        [class]="activeTab() === 'bottom' ? 'ring-4 ring-blue-500' : 'ring-2 ring-transparent'">
+        <img src="data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M 15,10 L 85,10 L 85,60 L 60,60 L 60,90 L 55,90 L 55,65 L 45,65 L 45,90 L 40,90 L 40,60 L 15,60 Z' fill='%2393c5fd' stroke='%2360a5fa' stroke-width='3' /></svg>" alt="Bottoms" class="w-full h-full object-contain">
+      </button>
+       <span class="font-semibold" [class.text-blue-500]="activeTab() === 'bottom'">Bottoms</span>
+    </div>
+
+    <!-- Dresses Button -->
+    <div class="flex flex-col items-center gap-2">
+      <button 
+        (click)="setTab('dress')"
+        class="w-20 h-20 sm:w-24 sm:h-24 p-3 bg-purple-100 rounded-full overflow-hidden shadow-lg transition-all duration-300 transform hover:scale-105"
+        [class]="activeTab() === 'dress' ? 'ring-4 ring-purple-500' : 'ring-2 ring-transparent'">
+        <img src="data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M 20,10 L 80,10 L 95,90 L 5,90 Z M 20,10 C 20,25 35,25 35,10 M 80,10 C 80,25 65,25 65,10' fill='%23fde047' stroke='%23facc15' stroke-width='3' /></svg>" alt="Dresses" class="w-full h-full object-contain">
+      </button>
+      <span class="font-semibold" [class.text-purple-500]="activeTab() === 'dress'">Dresses</span>
+    </div>
+  </div>
+
+  <div class="flex-grow overflow-y-auto bg-white/50 rounded-2xl p-4">
+    @if (closetItems().length > 0) {
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        @for (item of closetItems(); track item.id) {
+          <div class="aspect-square bg-white rounded-2xl shadow-md overflow-hidden p-2">
+            <img [src]="item.imageDataUrl" alt="Clothing item" class="w-full h-full object-contain">
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="h-full flex items-center justify-center">
+        <p class="text-2xl text-gray-500">Nothing here yet!</p>
+      </div>
+    }
+  </div>
+</div>

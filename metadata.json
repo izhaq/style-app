@@ -1,0 +1,7 @@
+{
+  "name": "Copy of Easy Style",
+  "description": "A fun and simple web application for a 7-year-old girl to help her choose daily outfits. It features a visual-first, minimalist interface with large buttons and vibrant pastel colors.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

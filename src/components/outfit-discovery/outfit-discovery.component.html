@@ -1,0 +1,80 @@
+<div class="relative h-full flex flex-col items-center justify-start p-4">
+  <h2 class="text-3xl sm:text-4xl font-bold text-purple-600 mb-6 sm:mb-8 capitalize text-center">Outfits for the {{ context() }}!</h2>
+
+  @if (outfits().length > 0) {
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8 w-full max-w-5xl mb-8">
+      @for (outfit of outfits(); track outfit.id) {
+        <div class="bg-white p-4 rounded-3xl shadow-lg flex flex-col items-center gap-4">
+          <div class="w-full aspect-square flex flex-col gap-2">
+            @if (outfit.dress) {
+              <div class="w-full h-full p-4 bg-gray-50 rounded-2xl">
+                <img [src]="outfit.dress.imageDataUrl" alt="Dress" class="w-full h-full object-contain drop-shadow-lg">
+              </div>
+            } @else {
+              @if (outfit.top) {
+                <div class="w-full h-1/2 p-2 bg-gray-50 rounded-2xl">
+                  <img [src]="outfit.top.imageDataUrl" alt="Top" class="w-full h-full object-contain drop-shadow-lg">
+                </div>
+              }
+              @if (outfit.bottom) {
+                 <div class="w-full h-1/2 p-2 bg-gray-50 rounded-2xl">
+                  <img [src]="outfit.bottom.imageDataUrl" alt="Bottom" class="w-full h-full object-contain drop-shadow-lg">
+                </div>
+              }
+            }
+          </div>
+          <button (click)="selectOutfit()" class="w-full text-xl sm:text-2xl font-bold text-white bg-pink-500 py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95">
+            Love It!
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center bg-white p-8 rounded-3xl shadow-lg">
+      <p class="text-xl sm:text-2xl text-purple-500 mb-4">Oh no! We couldn't find any outfits.</p>
+      <p class="text-lg sm:text-xl text-gray-500">Try adding more clothes to your closet!</p>
+    </div>
+  }
+
+  <div class="flex gap-4 mt-auto">
+    <button (click)="back.emit()" class="text-xl sm:text-2xl font-bold text-gray-600 bg-gray-200 py-2 px-6 sm:py-3 sm:px-8 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95">
+      Back
+    </button>
+    <button (click)="generateNewOutfits()" class="text-xl sm:text-2xl font-bold text-white bg-blue-500 py-2 px-6 sm:py-3 sm:px-8 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95">
+      Try Again!
+    </button>
+  </div>
+</div>
+
+<!-- Confetti Effect -->
+@if (showConfetti()) {
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    @for (i of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]; track i) {
+      <div class="confetti" [style.--i]="i"></div>
+    }
+  </div>
+  <style>
+    .confetti {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #f472b6; /* pink */
+      top: -20px;
+      left: calc(var(--i) * 7%);
+      opacity: 0;
+      animation: fall 3s linear forwards;
+    }
+    .confetti:nth-child(2n) { background-color: #a78bfa; /* purple */ }
+    .confetti:nth-child(3n) { background-color: #60a5fa; /* blue */ }
+    .confetti:nth-child(4n) { background-color: #fde047; /* yellow */ }
+    .confetti:nth-child(5n) { animation-delay: 0.5s; }
+    .confetti:nth-child(6n) { animation-delay: 1s; }
+    .confetti:nth-child(7n) { animation-delay: 1.5s; }
+    .confetti:nth-child(8n) { animation-delay: 2s; }
+    
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+}
